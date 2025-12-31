@@ -1,0 +1,37 @@
+server:
+  port: 8080
+
+
+
+qbo:
+  client-id: ABUOFZJyGIRHO3wGdFd1if48T0D9wcvtU4wHHTwf8xBBILmZ41        # from developer portal
+  client-secret: diIxO7vUnZvUCurmTBeLZSSCGfvvkr77pNNDpxaF # from developer portal
+  redirect-uri: http://localhost:8080/qbo/callback
+  api-host: https://sandbox-quickbooks.api.intuit.com
+  environment: sandbox             # "sandbox" or "production"
+  scopes:                          # space-separated list
+    - com.intuit.quickbooks.accounting
+    - com.intuit.quickbooks.payment
+    - openid
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: example
+  jpa:
+    hibernate:
+      ddl-auto: validate         # let Flyway own the schema
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+    password: example
+    locations: classpath:db/migration
+    baseline-on-migrate: false   # true only if you already have tables
+    user: postgres
+
+  data:
+    redis:
+      port: 6379
+      host: localhost
